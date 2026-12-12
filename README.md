@@ -125,6 +125,11 @@ python tools/build.py providers.toml dist --dry-run --only linux_amd64      # al
 2. **DNS:** `opentofu.regulad.xyz` is a `CNAME` to `regulad.github.io`, and the `regulad.xyz`
    domain is verified for GitHub Pages so the name can't be taken over.
 
+## LLM usage
+
+<!--AI_USAGE_DISCLOSED-->
+Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate the iteration of this project.
+
 ## License
 
 The tooling is licensed under the [GNU AGPLv3](LICENSE.md). The mirrored provider binaries
