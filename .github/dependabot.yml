@@ -1,5 +1,5 @@
-# Dependabot keeps the GitHub Actions the workflows use current. That is its only ecosystem here, by Parker's decision
-# of 2026-11-24.
+# Dependabot keeps the GitHub Actions the workflows use current, by Parker's decision of 2026-11-24, and the
+# pre-commit hook's revision (.pre-commit-config.yaml), as Parker decided later.
 #
 # Minor and patch updates come in one PR a week, which workflows/dependabot-auto-merge.yml has GitHub merge once the
 # required check passes; a merge to master runs publish.yml, as any push does. Major updates come as PRs of their
@@ -20,4 +20,19 @@ updates:
       default-days: 14
     groups:
       actions:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "America/New_York"
+    cooldown:
+      default-days: 14
+    # The shared settings (regulad/.github) delete any label they don't list.
+    labels: ["dependencies"]
+    groups:
+      pre-commit:
         update-types: ["minor", "patch"]
