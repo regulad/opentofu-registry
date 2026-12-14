@@ -102,6 +102,12 @@ source = "https://github.com/regulad/terraform-provider-cr1000"
 commit = "5906860c5ba60c10459f6dd275c1eb5874be8564"
 note = "v0.2.0: cr1000_ipv6 reports the router's delegated and LAN prefixes, so that LAN hosts' GUAs can follow them"
 
+[[providers.versions]]
+version = "0.3.0"
+source = "https://github.com/regulad/terraform-provider-cr1000"
+commit = "5a8b8cf9c650f3a5f947555333f6e70ae7a83e51"
+note = "v0.3.0: cr1000_pinholes names hosts relative to the delegated prefix, composed at each apply; cr1000_ipv6's prefix attributes removed"
+
 [[providers]]
 address = "registry.opentofu.org/himanoa/ga4"
 
