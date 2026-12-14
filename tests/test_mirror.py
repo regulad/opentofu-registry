@@ -58,6 +58,21 @@ class HashTests(unittest.TestCase):
             self.assertEqual(first.read_bytes(), second.read_bytes())
 
 
+class LicenseTests(unittest.TestCase):
+    def test_packs_license_and_notices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            write(source, 'LICENSE', 'MPL')
+            (source / 'licenses').mkdir()
+            write(source / 'licenses', 'upstream-LICENSE.txt', 'MIT')
+            members = builder.license_members(source)
+        self.assertEqual(members, [('LICENSE', b'MPL', 0o644), ('licenses/upstream-LICENSE.txt', b'MIT', 0o644)])
+
+    def test_no_license_packs_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(builder.license_members(Path(tmp)), [])
+
+
 class ManifestTests(unittest.TestCase):
     def load(self, text):
         with tempfile.TemporaryDirectory() as folder:

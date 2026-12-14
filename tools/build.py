@@ -58,20 +58,32 @@ def make_zip(members, path):
             archive.writestr(info, data)
 
 
+def license_members(source):
+    """The source's license texts as zip members: its LICENSE, and every file under licenses/,
+    where a provider keeps the notices of code it took from others."""
+    members = []
+    license_file = source / 'LICENSE'
+    if license_file.is_file():
+        members.append(('LICENSE', license_file.read_bytes(), 0o644))
+    notices = source / 'licenses'
+    if notices.is_dir():
+        for path in sorted(p for p in notices.rglob('*') if p.is_file()):
+            members.append((path.relative_to(source).as_posix(), path.read_bytes(), 0o644))
+    return members
+
+
 def build_version(build, platforms, workdir, dist):
     """Build every platform of one version into dist and record its hashes."""
     source = workdir / 'src'
     fetch_source(build, source)
-    license_file = source / 'LICENSE'
+    licenses = license_members(source)
     dist.mkdir(parents=True)
     recorded = {'address': build.address, 'version': build.version, 'source': build.source,
                 'commit': build.commit, 'archives': {}}
     sums = []
     for platform in platforms:
         binary = go_build(build, source, platform, workdir / 'bin' / platform)
-        members = [(binary.name, binary.read_bytes(), 0o755)]
-        if license_file.is_file():
-            members.append(('LICENSE', license_file.read_bytes(), 0o644))
+        members = [(binary.name, binary.read_bytes(), 0o755)] + licenses
         archive = dist / build.archive_name(platform)
         make_zip(members, archive)
         recorded['archives'][platform] = {

@@ -134,4 +134,4 @@ Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate t
 
 The tooling is licensed under the [GNU AGPLv3](LICENSE.md). The mirrored provider binaries
 keep their own licenses (MPL-2.0 for `bpg/proxmox` and `regulad/onesignal`, MIT for `integrations/github`); each archive includes the source's
-`LICENSE`, and every release names the exact source commit.
+`LICENSE` and the notices in its `licenses/` folder, and every release names the exact source commit.
