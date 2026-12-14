@@ -87,6 +87,16 @@ commit = "441ff0695620af0b782a9879e67727ecf37b0278"
 note = "v0.1.1: an Apple AirPort base station in bridge mode: its name and password, Internet connection, Wi-Fi and guest networks, network options, IPv6 firewall and timed access"
 
 [[providers]]
+address = "registry.opentofu.org/regulad/cr1000"
+
+# Our own provider, on no registry: its releases are its own tags.
+[[providers.versions]]
+version = "0.1.0"
+source = "https://github.com/regulad/terraform-provider-cr1000"
+commit = "2d23885a5128a9bca06e25c8d88effb2bdec0b46"
+note = "v0.1.0: a Verizon CR1000A or CR1000B Fios router's settings, as its web interface edits them: Wi-Fi, firewall and its rule tables, parental controls, schedules, DNS, DHCP, routing, the network connections, IPv6 and the system settings"
+
+[[providers]]
 address = "registry.opentofu.org/himanoa/ga4"
 
 # The remaining branch: upstream main (26a50fc) with the rest of the Google Analytics Admin
