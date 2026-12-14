@@ -76,6 +76,17 @@ commit = "1266efa8784fd6dac3abd38e9bea577c2ad14ffb"
 note = "v0.1.0: apps, app API keys, segments and templates"
 
 [[providers]]
+address = "registry.opentofu.org/regulad/airport"
+
+# Our own provider, on no registry: its releases are its own tags. Its v0.1.0 doesn't build for
+# Windows, so its first version here is v0.1.1.
+[[providers.versions]]
+version = "0.1.1"
+source = "https://github.com/regulad/terraform-provider-airport"
+commit = "441ff0695620af0b782a9879e67727ecf37b0278"
+note = "v0.1.1: an Apple AirPort base station in bridge mode: its name and password, Internet connection, Wi-Fi and guest networks, network options, IPv6 firewall and timed access"
+
+[[providers]]
 address = "registry.opentofu.org/himanoa/ga4"
 
 # The remaining branch: upstream main (26a50fc) with the rest of the Google Analytics Admin
